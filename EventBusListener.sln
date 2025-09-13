@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventBusListener-Azure", "azure\EventBusListener-Azure.csproj", "{47E35A09-C25A-4D8B-B2C3-3FD646162ABF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EventBusListener-AWS", "aws\EventBusListener-AWS.csproj", "{A033BB21-C5D4-4BDC-9FE1-519740B85C4A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{47E35A09-C25A-4D8B-B2C3-3FD646162ABF}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{47E35A09-C25A-4D8B-B2C3-3FD646162ABF}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{47E35A09-C25A-4D8B-B2C3-3FD646162ABF}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{47E35A09-C25A-4D8B-B2C3-3FD646162ABF}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A033BB21-C5D4-4BDC-9FE1-519740B85C4A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A033BB21-C5D4-4BDC-9FE1-519740B85C4A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A033BB21-C5D4-4BDC-9FE1-519740B85C4A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A033BB21-C5D4-4BDC-9FE1-519740B85C4A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {A827BA89-AEB5-4762-A8B9-19B6089F4D1C}
+	EndGlobalSection
+EndGlobal

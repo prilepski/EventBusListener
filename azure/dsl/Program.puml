@@ -1,0 +1,98 @@
+@startuml
+namespace EventHubSubscriber {
+    class Program {
+        - const string EventHubConnectionString
+        - const string EventHubName
+        - const string ConsumerGroup
+        - const string BlobStorageConnectionString
+        - const string BlobContainerName
+        - static readonly BlockingCollection MessageQueue
+        - static CancellationTokenSource? _cts
+
+        + static async Task Main(string[] args)
+        + static async Task ListenerThread(CancellationToken cancellationToken)
+        + static void ProcessorThread(CancellationToken cancellationToken)
+    }
+}
+
+namespace System.Collections.Concurrent {
+    class BlockingCollection {}
+}
+
+namespace System.Threading {
+    class CancellationTokenSource {}
+    class CancellationToken {}
+}
+
+namespace System.Text {
+    class Encoding {
+        + UTF8
+        + GetString(byteArray)
+    }
+}
+
+namespace Azure.Storage.Blobs {
+    class BlobContainerClient {
+        + BlobContainerClient(connectionString, blobContainerName)
+        + UploadBlobAsync(blobName, content)
+        + DownloadBlobAsync(blobName)
+        - BucketName : string
+    }
+}
+
+namespace Azure.Messaging.EventHubs.Processor {
+    class EventProcessorClient {
+        + EventProcessorClient(checkpointStore, consumerGroup, connectionString, eventHubName)
+        + StartProcessingAsync(cancellationToken)
+        + StopProcessingAsync(cancellationToken)
+        + ProcessEventAsync
+        + ProcessErrorAsync
+    }
+    class ProcessEventArgs {
+        + Partition : PartitionContext
+        + Data : EventData
+        + UpdateCheckpointAsync(cancellationToken)
+    }
+    class PartitionContext {
+        + PartitionId : string
+    }
+}
+
+namespace Azure.Messaging.ServiceBus {
+    class ProcessErrorEventArgs {
+        + Exception : Exception
+    }
+}
+
+namespace Azure.Messaging.EventHubs.Consumer {
+    class EventHubConsumerClient {
+        + DefaultConsumerGroupName : string
+    }
+}
+
+namespace Azure.Messaging.EventHubs {
+    class EventData {
+        + Body : byteArray
+    }
+}
+
+' Relationships
+Program --> BlobContainerClient
+Program --> EventProcessorClient
+Program --> BlockingCollection
+Program --> CancellationTokenSource
+Program --> CancellationToken
+Program --> Encoding
+Program --> EventHubConsumerClient
+Program --> ProcessEventArgs
+Program --> ProcessErrorEventArgs
+Program --> PartitionContext
+Program --> EventData
+
+EventProcessorClient --> BlobContainerClient
+EventProcessorClient --> ProcessEventArgs
+EventProcessorClient --> ProcessErrorEventArgs
+ProcessEventArgs --> PartitionContext
+ProcessEventArgs --> EventData
+
+@enduml
